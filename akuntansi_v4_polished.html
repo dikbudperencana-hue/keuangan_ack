@@ -1,0 +1,1004 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary)}
+
+/* ── layout ── */
+.app{display:flex;min-height:740px}
+.sb{width:200px;background:var(--color-background-primary);border-right:1px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--color-background-tertiary)}
+
+/* ── sidebar ── */
+.brand{padding:16px 16px 14px;border-bottom:1px solid var(--color-border-tertiary)}
+.brand-icon{width:32px;height:32px;border-radius:8px;background:#185FA5;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.brand-icon svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8}
+.brand h1{font-size:12px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.brand p{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.nl{font-size:9px;font-weight:500;color:var(--color-text-tertiary);padding:12px 16px 4px;letter-spacing:.07em;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:11px;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;width:100%;text-align:left;border-left:2px solid transparent;transition:background .1s}
+.ni:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.ni.on{background:#E6F1FB;color:#185FA5;border-left-color:#185FA5;font-weight:500;border-radius:0}
+.ni svg{width:13px;height:13px;flex-shrink:0;stroke-width:1.5}
+.dot{width:6px;height:6px;border-radius:50%;background:#E24B4A;margin-left:auto;flex-shrink:0}
+
+/* ── topbar ── */
+.tb{padding:0 20px;height:52px;background:var(--color-background-primary);border-bottom:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tb h2{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.tbr{display:flex;gap:8px;align-items:center}
+
+/* ── content ── */
+.cont{padding:16px 20px;flex:1}
+
+/* ── buttons ── */
+.btn{padding:6px 12px;font-size:11px;border-radius:8px;border:1px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:500}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:#185FA5;color:#fff;border-color:#185FA5}.btn-primary:hover{background:#0C447C;border-color:#0C447C}
+.btn-sm{padding:4px 9px;font-size:10px;border-radius:6px}
+.btn-danger{border-color:#F09595;color:#A32D2D}.btn-danger:hover{background:#FCEBEB}
+.btn-warn{border-color:#FAC775;color:#854F0B}.btn-warn:hover{background:#FAEEDA}
+.btn-success{border-color:#C0DD97;color:#3B6D11}.btn-success:hover{background:#EAF3DE}
+
+/* ── alert/banner ── */
+.banner{border-radius:8px;padding:9px 14px;margin-bottom:14px;font-size:11px;display:flex;align-items:center;gap:8px;border:1px solid}
+.banner-warn{background:#FAEEDA;border-color:#FAC775;color:#854F0B}
+.banner-ok{background:#EAF3DE;border-color:#C0DD97;color:#3B6D11}
+.banner-err{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.banner svg{width:14px;height:14px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2}
+.banner-hide{display:none}
+
+/* ── stat cards ── */
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat-card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:10px 10px 0 0}
+.stat-card.blue::before{background:#378ADD}
+.stat-card.red::before{background:#E24B4A}
+.stat-card.green::before{background:#1D9E75}
+.stat-card.purple::before{background:#7F77DD}
+.stat-label{font-size:10px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.stat-val{font-size:20px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.stat-sub{font-size:9px;color:var(--color-text-tertiary);margin-top:3px}
+.stat-val.pos{color:#0F6E56}
+.stat-val.neg{color:#A32D2D}
+
+/* ── panel cards ── */
+.panel{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.panel-head{padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;background:var(--color-background-secondary)}
+.panel-head h3{font-size:11px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.panel-head h3 svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;color:var(--color-text-secondary)}
+.ph-right{display:flex;gap:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* ── tables ── */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead tr{background:var(--color-background-secondary)}
+th{font-size:9px;font-weight:500;color:var(--color-text-tertiary);text-align:left;padding:7px 12px;border-bottom:1px solid var(--color-border-tertiary);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td{font-size:11px;padding:7px 12px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--color-background-secondary)}
+.nr{text-align:right}
+.pos{color:#0F6E56}
+.neg{color:#A32D2D}
+.muted{color:var(--color-text-tertiary)}
+
+/* ── badges ── */
+.bx{display:inline-flex;align-items:center;padding:2px 7px;border-radius:99px;font-size:9px;font-weight:500;border:1px solid}
+.bx-g{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
+.bx-r{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
+.bx-b{background:#E6F1FB;color:#185FA5;border-color:#B5D4F4}
+.bx-y{background:#FAEEDA;color:#854F0B;border-color:#FAC775}
+.bx-n{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:var(--color-border-secondary)}
+.bx-p{background:#EEEDFE;color:#3C3489;border-color:#CECBF6}
+
+/* ── bar chart ── */
+.chart-area{padding:12px 14px 8px}
+.legend{display:flex;gap:12px;margin-bottom:10px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--color-text-secondary)}
+.leg-dot{width:8px;height:8px;border-radius:2px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:96px;border-left:1px solid var(--color-border-tertiary);border-bottom:1px solid var(--color-border-tertiary);padding:0 6px 0 8px}
+.bar-grp{display:flex;flex-direction:column;align-items:center;flex:1;gap:2px}
+.bar-pair{display:flex;gap:2px;align-items:flex-end;height:72px}
+.bar{border-radius:2px 2px 0 0;min-height:2px;width:14px}
+.bar-in{background:#1D9E75}
+.bar-ex{background:#E24B4A}
+.bar-lbl{font-size:9px;color:var(--color-text-tertiary);margin-top:3px}
+.bar-val{font-size:8px;color:var(--color-text-secondary)}
+
+/* ── kas item ── */
+.kas-item{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--color-border-tertiary)}
+.kas-item:last-child{border-bottom:none}
+.kas-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:10px}
+.kas-icon svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
+.kas-name{font-size:11px;color:var(--color-text-primary);font-weight:500}
+.kas-sub{font-size:9px;color:var(--color-text-tertiary)}
+.kas-val{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+
+/* ── pages ── */
+.page{display:none}.page.on{display:block}
+
+/* ── divider ── */
+.divider{height:1px;background:var(--color-border-tertiary);margin:0}
+
+/* ── filter bar ── */
+.fbar{padding:8px 14px;border-bottom:1px solid var(--color-border-tertiary);display:flex;gap:7px;align-items:center;background:var(--color-background-primary)}
+.fbar input,.fbar select{font-size:10px;border:1px solid var(--color-border-secondary);border-radius:6px;padding:4px 8px;background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+.fbar input:focus,.fbar select:focus{border-color:#378ADD}
+
+/* ── forms ── */
+.field label{font-size:10px;color:var(--color-text-secondary);display:block;margin-bottom:3px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;font-size:11px;border:1px solid var(--color-border-secondary);border-radius:7px;padding:6px 9px;background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+.field input:focus,.field select:focus{border-color:#378ADD;box-shadow:0 0 0 2px #E6F1FB}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.frow.c3{grid-template-columns:1fr 1fr 1fr}
+.frow.full{grid-template-columns:1fr}
+
+/* ── modals ── */
+.mwrap{display:none}.mwrap.on{display:block}
+.mbg{background:rgba(0,0,0,.42);border-radius:10px;padding:30px 18px;display:flex;align-items:flex-start;justify-content:center;min-height:400px}
+.mbox{background:var(--color-background-primary);border-radius:12px;width:100%;max-width:500px;border:1px solid var(--color-border-secondary)}
+.mhead{padding:13px 16px;border-bottom:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;background:var(--color-background-secondary)}
+.mhead h3{font-size:13px;font-weight:500}
+.mbody{padding:14px 16px}
+.mfoot{padding:10px 16px;border-top:1px solid var(--color-border-tertiary);display:flex;justify-content:flex-end;gap:6px;background:var(--color-background-secondary)}
+.xbtn{background:none;border:none;font-size:16px;cursor:pointer;color:var(--color-text-tertiary);padding:2px 4px;border-radius:4px;line-height:1}
+.xbtn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+
+/* ── tab bar ── */
+.tabbar{display:flex;border-bottom:1px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.tabt{padding:9px 16px;font-size:11px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
+.tabt.on{color:#185FA5;border-bottom-color:#185FA5}
+.tabt:hover:not(.on){color:var(--color-text-primary);background:var(--color-background-secondary)}
+
+/* ── empty ── */
+.empty{padding:28px;text-align:center;color:var(--color-text-tertiary);font-size:11px}
+
+/* ── group row ── */
+.gr td{background:var(--color-background-secondary)!important;font-size:9px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em}
+.i1{padding-left:22px!important}.i2{padding-left:34px!important}
+
+/* ── settings ── */
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary)}
+.set-row:last-child{border-bottom:none}
+.set-lbl{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.set-sub{font-size:9px;color:var(--color-text-tertiary);margin-top:1px}
+.tog{width:34px;height:18px;border-radius:99px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);position:relative;cursor:pointer;flex-shrink:0}
+.tog.on{background:#1D9E75;border-color:#1D9E75}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
+.tog.on::after{left:18px}
+
+/* ── journal multi-row ── */
+.jrow-line{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.jrow-line select,.jrow-line input{font-size:10px;border:1px solid var(--color-border-secondary);border-radius:6px;padding:4px 7px;background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+.jrow-line .pos-badge{font-size:9px;font-weight:500;width:28px;text-align:center;flex-shrink:0;padding:2px 4px;border-radius:4px;border:1px solid}
+
+/* ── progress bar ── */
+.prog-wrap{height:5px;background:var(--color-background-secondary);border-radius:99px;overflow:hidden;margin-top:5px}
+.prog-bar{height:100%;border-radius:99px;background:#1D9E75}
+.prog-bar.red{background:#E24B4A}
+</style>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<nav class="sb">
+  <div class="brand">
+    <div class="brand-icon"><svg viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+    <h1 id="co-name">CV. Adiyaksa Cipta Karya</h1>
+    <p id="co-sub">CV. ADIYAKSA CIPTA KARYA · 2025</p>
+  </div>
+
+  <div class="nl">Utama</div>
+  <button class="ni on" onclick="go('dashboard',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="8" y="1" width="5" height="5" rx="1"/><rect x="1" y="8" width="5" height="5" rx="1"/><rect x="8" y="8" width="5" height="5" rx="1"/></svg>Dashboard
+  </button>
+  <button class="ni" onclick="go('jurnal',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M2 3h10M2 7h10M2 11h6"/></svg>Jurnal
+    <span id="dot-j" class="dot" style="display:none"></span>
+  </button>
+
+  <div class="nl">Laporan</div>
+  <button class="ni" onclick="go('buku-besar',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><rect x="2" y="1" width="10" height="12" rx="1"/><path d="M4 4h6M4 7h6M4 10h4"/></svg>Buku Besar
+  </button>
+  <button class="ni" onclick="go('neraca-saldo',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M7 1v12M3 5l4-4 4 4M3 9l4 4 4-4"/></svg>Neraca Saldo
+  </button>
+  <button class="ni" onclick="go('laporan',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><rect x="1" y="1" width="12" height="12" rx="1"/><path d="M4 5h6M4 8h4"/></svg>Lap. Keuangan
+  </button>
+
+  <div class="nl">Referensi</div>
+  <button class="ni" onclick="go('ph',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><circle cx="5" cy="4" r="2.5"/><path d="M1 12c0-2.2 1.8-4 4-4"/><path d="M9 8l2 2 3-3"/></svg>Piutang &amp; Hutang
+    <span id="dot-ph" class="dot" style="display:none"></span>
+  </button>
+  <button class="ni" onclick="go('akun',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><circle cx="7" cy="4.5" r="2.5"/><path d="M2 12c0-2.8 2.2-5 5-5s5 2.2 5 5"/></svg>Daftar Akun
+  </button>
+
+  <div class="nl">Sistem</div>
+  <button class="ni" onclick="go('pengaturan',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="2"/><path d="M7 1v1.5M7 11.5V13M1 7h1.5M11.5 7H13M2.9 2.9l1.1 1.1M10 10l1.1 1.1M2.9 11.1L4 10M10 4l1.1-1.1"/></svg>Pengaturan
+  </button>
+  <button class="ni" onclick="go('backup',this)">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M2 10V4a2 2 0 012-2h4l4 4v4a2 2 0 01-2 2H4a2 2 0 01-2-2z"/><path d="M8 2v4h4"/></svg>Backup &amp; Restore
+  </button>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="tb">
+    <h2 id="ptitle">Dashboard</h2>
+    <div class="tbr">
+      <button class="btn btn-sm" id="exp-btn" style="display:none" onclick="eksporJurnalCSV()">
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v9M4 7l3 3 3-3M2 12h10"/></svg>Ekspor CSV
+      </button>
+      <button class="btn btn-primary btn-sm" id="top-btn" onclick="openJM()">
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 2v10M2 7h10"/></svg>Transaksi
+      </button>
+    </div>
+  </div>
+  <div class="cont">
+
+  <!-- ════ DASHBOARD ════ -->
+  <div class="page on" id="p-dashboard">
+    <div id="dash-banner" class="banner banner-warn banner-hide">
+      <svg viewBox="0 0 14 14"><path d="M7 1L1 13h12L7 1zM7 5v4M7 10.5v.5"/></svg>
+      <span id="dash-banner-txt"></span>
+    </div>
+
+    <div class="stat-grid" id="dash-stats"></div>
+
+    <div class="two">
+      <div class="panel">
+        <div class="panel-head">
+          <h3><svg viewBox="0 0 14 14"><polyline points="1,11 5,6 8,9 13,3"/></svg>Grafik Jan–Mar 2025</h3>
+          <div class="legend">
+            <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Pendapatan</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#E24B4A"></div>Biaya</div>
+          </div>
+        </div>
+        <div class="chart-area" id="dash-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3><svg viewBox="0 0 14 14"><path d="M2 3h10M2 7h10M2 11h6"/></svg>5 Transaksi terakhir</h3></div>
+        <table>
+          <thead><tr><th style="width:76px">Tanggal</th><th>Keterangan</th><th class="nr" style="width:82px">Jumlah</th></tr></thead>
+          <tbody id="d-tx"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:10px">
+      <div class="panel">
+        <div class="panel-head"><h3><svg viewBox="0 0 14 14"><rect x="1" y="3" width="12" height="9" rx="1"/><path d="M1 6h12"/></svg>Kas &amp; Bank</h3></div>
+        <div id="d-kas"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6"/><path d="M7 4v4l2 2"/></svg>Tagihan jatuh tempo</h3></div>
+        <table>
+          <thead><tr><th>Pihak</th><th style="width:55px">Tipe</th><th class="nr" style="width:72px">Sisa</th><th style="width:68px">Jatuh</th></tr></thead>
+          <tbody id="d-jt"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ JURNAL ════ -->
+  <div class="page" id="p-jurnal">
+    <div id="j-banner" class="banner banner-ok banner-hide"><svg viewBox="0 0 14 14"><path d="M2 7l3 3 7-6"/></svg><span id="j-banner-txt"></span></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3><svg viewBox="0 0 14 14"><path d="M2 3h10M2 7h10M2 11h6"/></svg>Jurnal Umum</h3>
+        <div class="ph-right">
+          <button class="btn btn-sm" onclick="cetakTabel('jtbl','Jurnal Umum')">Cetak</button>
+          <button class="btn btn-warn btn-sm" onclick="eksporJurnalCSV()">Ekspor CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="openJM()">+ Tambah</button>
+        </div>
+      </div>
+      <div class="fbar">
+        <input type="text" id="js" placeholder="Cari keterangan..." style="width:150px" oninput="rJurnal()">
+        <select id="jb" onchange="rJurnal()">
+          <option value="">Semua bulan</option>
+          <option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option>
+          <option value="04">Apr</option><option value="05">Mei</option><option value="06">Jun</option>
+          <option value="07">Jul</option><option value="08">Ags</option><option value="09">Sep</option>
+          <option value="10">Okt</option><option value="11">Nov</option><option value="12">Des</option>
+        </select>
+        <select id="jak" onchange="rJurnal()"><option value="">Semua akun</option></select>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="jtbl" style="table-layout:auto;min-width:680px">
+          <thead><tr><th style="width:82px">Tanggal</th><th style="width:70px">Bukti</th><th>Keterangan</th><th style="width:135px">Debet</th><th style="width:135px">Kredit</th><th class="nr" style="width:90px">Jumlah</th><th style="width:42px"></th></tr></thead>
+          <tbody id="jtbody"></tbody>
+        </table>
+      </div>
+      <div id="jtot" style="padding:7px 12px;font-size:10px;font-weight:500;color:var(--color-text-secondary);border-top:1px solid var(--color-border-tertiary);text-align:right;background:var(--color-background-secondary)"></div>
+    </div>
+  </div>
+
+  <!-- ════ BUKU BESAR ════ -->
+  <div class="page" id="p-buku-besar">
+    <div class="panel" style="margin-bottom:10px">
+      <div style="padding:10px 14px;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+        <div class="field" style="flex:1;min-width:160px"><label>Pilih Akun</label><select id="bb-sel" onchange="rBB()"></select></div>
+        <button class="btn btn-sm" onclick="cetakTabel('bbtbl','Buku Besar')">Cetak</button>
+        <button class="btn btn-warn btn-sm" onclick="eksporBB()">Ekspor CSV</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3 id="bb-ttl">Buku Besar</h3></div>
+      <table id="bbtbl">
+        <thead><tr><th style="width:82px">Tanggal</th><th>Keterangan</th><th style="width:70px">Ref</th><th class="nr" style="width:90px">Debet</th><th class="nr" style="width:90px">Kredit</th><th class="nr" style="width:100px">Saldo</th></tr></thead>
+        <tbody id="bbbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════ NERACA SALDO ════ -->
+  <div class="page" id="p-neraca-saldo">
+    <div class="panel">
+      <div class="panel-head"><h3>Neraca Saldo</h3><div class="ph-right"><button class="btn btn-sm" onclick="cetakTabel('nstbl','Neraca Saldo')">Cetak</button><button class="btn btn-warn btn-sm" onclick="eksporNS()">Ekspor CSV</button></div></div>
+      <table id="nstbl">
+        <thead><tr><th style="width:70px">Kode</th><th>Nama Akun</th><th class="nr" style="width:110px">Debet</th><th class="nr" style="width:110px">Kredit</th></tr></thead>
+        <tbody id="nsbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════ LAPORAN ════ -->
+  <div class="page" id="p-laporan">
+    <div class="panel">
+      <div class="tabbar" style="border-radius:10px 10px 0 0">
+        <div class="tabt on" onclick="swLap('lr',this)">Laba Rugi</div>
+        <div class="tabt" onclick="swLap('ner',this)">Neraca</div>
+      </div>
+      <div id="lap-lr">
+        <div style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);display:flex;justify-content:flex-end"><button class="btn btn-sm" onclick="cetakTabel('lrtbl','Laporan Laba Rugi')">Cetak</button></div>
+        <table id="lrtbl"><thead><tr><th>Keterangan</th><th class="nr" style="width:130px">Jumlah (Rp)</th></tr></thead><tbody id="lrbody"></tbody></table>
+      </div>
+      <div id="lap-ner" style="display:none">
+        <div style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);display:flex;justify-content:flex-end"><button class="btn btn-sm" onclick="cetakTabel('nertbl','Neraca')">Cetak</button></div>
+        <table id="nertbl"><thead><tr><th>Keterangan</th><th class="nr" style="width:130px">Jumlah (Rp)</th></tr></thead><tbody id="nerbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PIUTANG & HUTANG ════ -->
+  <div class="page" id="p-ph">
+    <div class="panel">
+      <div class="tabbar" style="border-radius:10px 10px 0 0">
+        <div class="tabt on" onclick="swPH('pu',this)">Piutang Usaha</div>
+        <div class="tabt" onclick="swPH('hu',this)">Hutang Usaha</div>
+      </div>
+      <div id="ph-pu">
+        <div id="pu-banner" class="banner banner-ok banner-hide" style="margin:10px 14px 0"><svg viewBox="0 0 14 14"><path d="M2 7l3 3 7-6"/></svg><span id="pu-btxt"></span></div>
+        <div style="padding:9px 14px;border-bottom:1px solid var(--color-border-tertiary);display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="openPHM('piutang')">+ Tagihan</button></div>
+        <table><thead><tr><th style="width:78px">Tanggal</th><th style="width:85px">Pelanggan</th><th>Keterangan</th><th class="nr" style="width:90px">Nilai</th><th class="nr" style="width:82px">Terbayar</th><th class="nr" style="width:82px">Sisa</th><th style="width:75px">Status</th><th style="width:48px"></th></tr></thead>
+        <tbody id="putable"></tbody></table>
+      </div>
+      <div id="ph-hu" style="display:none">
+        <div id="hu-banner" class="banner banner-ok banner-hide" style="margin:10px 14px 0"><svg viewBox="0 0 14 14"><path d="M2 7l3 3 7-6"/></svg><span id="hu-btxt"></span></div>
+        <div style="padding:9px 14px;border-bottom:1px solid var(--color-border-tertiary);display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="openPHM('hutang')">+ Hutang</button></div>
+        <table><thead><tr><th style="width:78px">Tanggal</th><th style="width:85px">Kreditur</th><th>Keterangan</th><th class="nr" style="width:90px">Nilai</th><th class="nr" style="width:82px">Terbayar</th><th class="nr" style="width:82px">Sisa</th><th style="width:75px">Status</th><th style="width:48px"></th></tr></thead>
+        <tbody id="hutable"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DAFTAR AKUN ════ -->
+  <div class="page" id="p-akun">
+    <div class="panel">
+      <div class="panel-head"><h3>Daftar Akun</h3><button class="btn btn-primary btn-sm" onclick="openAM()">+ Akun</button></div>
+      <div class="fbar">
+        <input type="text" id="aks" placeholder="Cari akun..." style="width:150px" oninput="rAkun()">
+        <select id="akgf" onchange="rAkun()">
+          <option value="">Semua grup</option>
+          <option value="AK1">Aset Lancar</option><option value="AK2">Aset Tetap</option><option value="AK3">Aset Lain</option>
+          <option value="KW1">Kew. Lancar</option><option value="KW2">Kew. Jk. Panjang</option>
+          <option value="EKU">Ekuitas</option><option value="PEN">Pendapatan</option>
+          <option value="HPP">HPP</option><option value="USH">Biaya Usaha</option><option value="LLN">Lain-lain</option>
+        </select>
+      </div>
+      <table><thead><tr><th style="width:70px">Kode</th><th>Nama Akun</th><th style="width:58px">Posisi</th><th style="width:100px">Grup</th><th class="nr" style="width:98px">Saldo Awal</th><th class="nr" style="width:98px">Saldo Kini</th></tr></thead>
+      <tbody id="akbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ════ PENGATURAN ════ -->
+  <div class="page" id="p-pengaturan">
+    <div class="two">
+      <div class="panel">
+        <div class="panel-head"><h3>Profil Perusahaan</h3></div>
+        <div style="padding:14px">
+          <div class="frow full"><div class="field"><label>Nama Perusahaan</label><input type="text" id="set-nama" value="CV. Adiyaksa Cipta Karya"></div></div>
+          <div class="frow"><div class="field"><label>NPWP</label><input type="text" id="set-npwp" placeholder="00.000.000.0-000.000"></div><div class="field"><label>Tahun Buku</label><input type="text" id="set-tahun" value="2025"></div></div>
+          <div class="frow full"><div class="field"><label>Alamat</label><textarea id="set-alamat" rows="2" style="width:100%;font-size:10px;border:1px solid var(--color-border-secondary);border-radius:7px;padding:5px 8px;background:var(--color-background-primary);color:var(--color-text-primary);outline:none;resize:none"></textarea></div></div>
+          <div style="text-align:right;margin-top:8px"><button class="btn btn-primary btn-sm" onclick="simpanSet()">Simpan Pengaturan</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Preferensi Tampilan</h3></div>
+        <div class="set-row"><div><div class="set-lbl">Notifikasi jatuh tempo</div><div class="set-sub">Banner peringatan di dashboard</div></div><div class="tog on" id="tog-notif" onclick="this.classList.toggle('on')"></div></div>
+        <div class="set-row"><div><div class="set-lbl">Auto-nomor bukti</div><div class="set-sub">Nomor otomatis saat tambah transaksi</div></div><div class="tog on" id="tog-autonm" onclick="this.classList.toggle('on')"></div></div>
+        <div class="set-row"><div><div class="set-lbl">Konfirmasi hapus</div><div class="set-sub">Minta konfirmasi sebelum hapus data</div></div><div class="tog on" id="tog-konfirm" onclick="this.classList.toggle('on')"></div></div>
+        <div class="set-row"><div><div class="set-lbl">Sembunyikan akun nol</div><div class="set-sub">Tidak tampil di laporan jika saldo 0</div></div><div class="tog" id="tog-nol" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ BACKUP ════ -->
+  <div class="page" id="p-backup">
+    <div class="two">
+      <div class="panel">
+        <div class="panel-head"><h3>Backup Data</h3></div>
+        <div style="padding:14px">
+          <p style="font-size:11px;color:var(--color-text-secondary);margin-bottom:12px;line-height:1.6">Unduh semua data (jurnal, akun, piutang, hutang) dalam format JSON.</p>
+          <div style="background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:10px 12px;margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:5px"><span style="color:var(--color-text-secondary)">Jurnal</span><span id="bk-j" style="font-weight:500"></span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:5px"><span style="color:var(--color-text-secondary)">Akun</span><span id="bk-a" style="font-weight:500"></span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--color-text-secondary)">Piutang / Hutang aktif</span><span id="bk-ph" style="font-weight:500"></span></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doBackup()">Unduh Backup JSON</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Restore Data</h3></div>
+        <div style="padding:14px">
+          <p style="font-size:11px;color:var(--color-text-secondary);margin-bottom:12px;line-height:1.6">Unggah file backup JSON. Data yang ada akan <strong>ditimpa</strong>.</p>
+          <div id="rs-banner" class="banner banner-ok banner-hide" style="margin-bottom:8px"><svg viewBox="0 0 14 14"><path d="M2 7l3 3 7-6"/></svg><span id="rs-btxt"></span></div>
+          <div style="border:1px dashed var(--color-border-secondary);border-radius:8px;padding:18px;text-align:center;margin-bottom:10px">
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:8px">Pilih file backup .json</div>
+            <input type="file" id="rs-file" accept=".json" style="font-size:10px" onchange="praRestore(this)">
+          </div>
+          <div id="rs-prev" style="display:none;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:8px;padding:9px 11px;font-size:10px;color:var(--color-text-secondary);margin-bottom:9px;line-height:1.7"></div>
+          <button class="btn btn-danger" id="rs-btn" style="width:100%;justify-content:center;display:none" onclick="doRestore()">Restore (timpa data yang ada)</button>
+        </div>
+        <div class="panel-head" style="border-top:1px solid var(--color-border-tertiary);border-radius:0"><h3>Ekspor Laporan</h3></div>
+        <div style="padding:10px 14px;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-warn btn-sm" onclick="eksporJurnalCSV()">Jurnal → CSV</button>
+          <button class="btn btn-warn btn-sm" onclick="eksporNS()">Neraca Saldo → CSV</button>
+          <button class="btn btn-warn btn-sm" onclick="eksporBB()">Buku Besar → CSV</button>
+          <button class="btn btn-success btn-sm" onclick="cetakLaporan()">Cetak Semua Laporan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /cont -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ════ MODAL JURNAL ════ -->
+<div class="mwrap" id="mw-j">
+<div class="mbg"><div class="mbox" style="max-width:540px">
+  <div class="mhead"><h3>Tambah Transaksi</h3><button class="xbtn" onclick="cM('j')">×</button></div>
+  <div class="mbody">
+    <div id="jm-al" class="banner banner-err banner-hide" style="margin-bottom:10px"><svg viewBox="0 0 14 14"><path d="M7 1L1 13h12L7 1zM7 5v4"/></svg><span id="jm-al-txt"></span></div>
+    <div class="frow c3">
+      <div class="field"><label>Tanggal</label><input type="date" id="jm-tgl"></div>
+      <div class="field"><label>No. Bukti</label><input type="text" id="jm-bkt"></div>
+      <div class="field"><label>Mode</label><select id="jm-mode" onchange="setJMMode()"><option value="s">Sederhana</option><option value="m">Multi-baris</option></select></div>
+    </div>
+    <div class="frow full"><div class="field"><label>Keterangan</label><input type="text" id="jm-ket" placeholder="Deskripsi transaksi"></div></div>
+    <div id="jm-simple">
+      <div class="frow">
+        <div class="field"><label>Akun Debet</label><select id="jm-db"></select></div>
+        <div class="field"><label>Akun Kredit</label><select id="jm-kr"></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Jumlah (Rp)</label><input type="number" id="jm-jml" placeholder="0" min="0"></div>
+        <div class="field"><label>Keterangan Bantu</label><input type="text" id="jm-bantu" placeholder="PT. A / vendor..."></div>
+      </div>
+    </div>
+    <div id="jm-multi" style="display:none">
+      <div style="font-size:9px;color:var(--color-text-tertiary);display:grid;grid-template-columns:30px 1fr 1fr 85px 26px;gap:4px;padding:0 2px;margin-bottom:4px"><span>Pos.</span><span>Akun</span><span></span><span class="nr">Jumlah</span><span></span></div>
+      <div id="jm-rows"></div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button class="btn btn-sm" onclick="addJMRow('DB')">+ Debet</button>
+        <button class="btn btn-sm" onclick="addJMRow('KR')">+ Kredit</button>
+      </div>
+      <div id="jm-bal" style="font-size:10px;margin-top:8px;padding:6px 10px;border-radius:7px;border:1px solid var(--color-border-tertiary);background:var(--color-background-secondary)"></div>
+    </div>
+  </div>
+  <div class="mfoot"><button class="btn btn-sm" onclick="cM('j')">Batal</button><button class="btn btn-primary btn-sm" onclick="saveJ()">Simpan Transaksi</button></div>
+</div></div></div>
+
+<!-- ════ MODAL AKUN ════ -->
+<div class="mwrap" id="mw-a">
+<div class="mbg"><div class="mbox">
+  <div class="mhead"><h3>Tambah Akun Baru</h3><button class="xbtn" onclick="cM('a')">×</button></div>
+  <div class="mbody">
+    <div class="frow"><div class="field"><label>Kode Akun</label><input type="text" id="am-kd" placeholder="1-200"></div><div class="field"><label>Posisi Saldo</label><select id="am-pos"><option value="DB">Debet</option><option value="KR">Kredit</option></select></div></div>
+    <div class="frow full"><div class="field"><label>Nama Akun</label><input type="text" id="am-nm" placeholder="Nama akun"></div></div>
+    <div class="frow"><div class="field"><label>Grup</label><select id="am-gr"><option value="AK1">Aset Lancar</option><option value="AK2">Aset Tetap</option><option value="AK3">Aset Lain</option><option value="KW1">Kew. Lancar</option><option value="KW2">Kew. Jk. Panjang</option><option value="EKU">Ekuitas</option><option value="PEN">Pendapatan</option><option value="HPP">HPP</option><option value="USH">Biaya Usaha</option><option value="LLN">Lain-lain</option></select></div><div class="field"><label>Saldo Awal (Rp)</label><input type="number" id="am-sa" value="0" min="0"></div></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-sm" onclick="cM('a')">Batal</button><button class="btn btn-primary btn-sm" onclick="saveA()">Simpan</button></div>
+</div></div></div>
+
+<!-- ════ MODAL PH ════ -->
+<div class="mwrap" id="mw-ph">
+<div class="mbg"><div class="mbox">
+  <div class="mhead"><h3 id="phm-ttl">Tagihan Baru</h3><button class="xbtn" onclick="cM('ph')">×</button></div>
+  <div class="mbody">
+    <input type="hidden" id="phm-tp">
+    <div class="frow"><div class="field"><label>Tanggal</label><input type="date" id="phm-tgl"></div><div class="field"><label>Jatuh Tempo</label><input type="date" id="phm-jt"></div></div>
+    <div class="frow full"><div class="field"><label id="phm-plbl">Pelanggan</label><input type="text" id="phm-pihak" placeholder="Nama pelanggan"></div></div>
+    <div class="frow full"><div class="field"><label>Keterangan / No. Invoice</label><input type="text" id="phm-ket" placeholder="INV-001"></div></div>
+    <div class="frow"><div class="field"><label>Nilai (Rp)</label><input type="number" id="phm-nilai" placeholder="0" min="0"></div><div class="field"><label>Terbayar (Rp)</label><input type="number" id="phm-bayar" value="0" min="0"></div></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-sm" onclick="cM('ph')">Batal</button><button class="btn btn-primary btn-sm" onclick="savePH()">Simpan</button></div>
+</div></div></div>
+
+<!-- ════ MODAL BAYAR ════ -->
+<div class="mwrap" id="mw-by">
+<div class="mbg"><div class="mbox" style="max-width:380px">
+  <div class="mhead"><h3 id="bym-ttl">Catat Pembayaran</h3><button class="xbtn" onclick="cM('by')">×</button></div>
+  <div class="mbody">
+    <input type="hidden" id="bym-id"><input type="hidden" id="bym-tp">
+    <p id="bym-info" style="font-size:11px;color:var(--color-text-secondary);margin-bottom:10px;padding:8px 10px;background:var(--color-background-secondary);border-radius:7px;border:1px solid var(--color-border-tertiary)"></p>
+    <div class="field"><label>Jumlah Pembayaran (Rp)</label><input type="number" id="bym-jml" placeholder="0" min="0"></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-sm" onclick="cM('by')">Batal</button><button class="btn btn-primary btn-sm" onclick="saveBy()">Catat</button></div>
+</div></div></div>
+
+<script>
+const IDR=n=>'Rp '+Math.abs(Math.round(n||0)).toLocaleString('id-ID');
+const IDRs=n=>{const a=Math.abs(n||0);if(a>=1e9)return'Rp '+(a/1e9).toFixed(1)+'M';if(a>=1e6)return'Rp '+(a/1e6).toFixed(1)+'jt';return'Rp '+Math.round(a).toLocaleString('id-ID');};
+const GN={AK1:'Aset Lancar',AK2:'Aset Tetap',AK3:'Aset Lain',KW1:'Kew. Lancar',KW2:'Kew. Jk. Panjang',EKU:'Ekuitas',PEN:'Pendapatan',HPP:'HPP',USH:'Biaya Usaha',LLN:'Lain-lain'};
+const BLN=['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+
+let CFG={nama:'CV. Adiyaksa Cipta Karya',tahun:'2025',notif:true,autonm:true,konfirm:true,nol:false};
+
+let akuns=[
+  {kode:'1-110',nama:'Kas Kecil',pos:'DB',grup:'AK1',sa:2500000},
+  {kode:'1-120',nama:'Bank BCA',pos:'DB',grup:'AK1',sa:15000000},
+  {kode:'1-130',nama:'Bank BNI',pos:'DB',grup:'AK1',sa:125000000},
+  {kode:'1-140',nama:'Piutang Usaha',pos:'DB',grup:'AK1',sa:43000000},
+  {kode:'1-160',nama:'Sewa Dibayar Dimuka',pos:'DB',grup:'AK1',sa:9000000},
+  {kode:'1-210',nama:'Tanah',pos:'DB',grup:'AK2',sa:75000000},
+  {kode:'1-220',nama:'Bangunan',pos:'DB',grup:'AK2',sa:110000000},
+  {kode:'1-230',nama:'Kendaraan',pos:'DB',grup:'AK2',sa:80000000},
+  {kode:'1-240',nama:'Peralatan Kantor',pos:'DB',grup:'AK2',sa:22600000},
+  {kode:'1-270',nama:'Akum. Penyusutan Bangunan',pos:'KR',grup:'AK2',sa:5958333},
+  {kode:'1-280',nama:'Akum. Penyusutan Kendaraan',pos:'KR',grup:'AK2',sa:10000000},
+  {kode:'1-290',nama:'Akum. Penyusutan Peralatan',pos:'KR',grup:'AK2',sa:7533333},
+  {kode:'1-310',nama:'Bangunan Dalam Proses',pos:'DB',grup:'AK3',sa:65000000},
+  {kode:'2-110',nama:'Hutang Usaha',pos:'KR',grup:'KW1',sa:99000000},
+  {kode:'2-120',nama:'Hutang Lancar Lainnya',pos:'KR',grup:'KW1',sa:0},
+  {kode:'2-210',nama:'Hutang Jangka Panjang',pos:'KR',grup:'KW2',sa:0},
+  {kode:'3-100',nama:'Modal Saham',pos:'KR',grup:'EKU',sa:315000000},
+  {kode:'3-200',nama:'Laba Ditahan',pos:'KR',grup:'EKU',sa:109608333},
+  {kode:'4-100',nama:'Penjualan Jasa',pos:'KR',grup:'PEN',sa:0},
+  {kode:'5-100',nama:'HPP Jasa',pos:'DB',grup:'HPP',sa:0},
+  {kode:'6-011',nama:'Gaji',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-012',nama:'Alat Tulis Kantor',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-013',nama:'Transport / Perjalanan Dinas',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-014',nama:'Listrik & Telpon',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-015',nama:'Biaya Penyusutan',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-016',nama:'Biaya Sewa',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-018',nama:'Biaya Penjualan & Pemasaran',pos:'DB',grup:'USH',sa:0},
+  {kode:'6-019',nama:'Biaya Usaha Lainnya',pos:'DB',grup:'USH',sa:0},
+  {kode:'7-100',nama:'Pendapatan Lain-lain',pos:'KR',grup:'LLN',sa:0},
+  {kode:'7-200',nama:'Biaya Lain-lain',pos:'DB',grup:'LLN',sa:0},
+];
+
+let jurnals=[
+  {id:1,tgl:'2025-01-06',bkt:'BK-001',ket:'Terima Piutang dari PT. A',rows:[{pos:'DB',akun:'1-120',jml:14250000},{pos:'KR',akun:'1-140',jml:14250000}],bantu:'PT. A'},
+  {id:2,tgl:'2025-01-09',bkt:'BK-002',ket:'Pembelian Alat Tulis Kantor',rows:[{pos:'DB',akun:'6-012',jml:250000},{pos:'KR',akun:'1-110',jml:250000}],bantu:''},
+  {id:3,tgl:'2025-01-14',bkt:'BK-003',ket:'Pembayaran Rekening Listrik',rows:[{pos:'DB',akun:'6-014',jml:200000},{pos:'KR',akun:'1-110',jml:200000}],bantu:''},
+  {id:4,tgl:'2025-01-17',bkt:'BK-004',ket:'Terima Piutang dari PT. B',rows:[{pos:'DB',akun:'1-120',jml:12500000},{pos:'KR',akun:'1-140',jml:12500000}],bantu:'PT. B'},
+  {id:5,tgl:'2025-01-19',bkt:'BK-005',ket:'Penjualan Jasa ke PT. C',rows:[{pos:'DB',akun:'1-140',jml:25000000},{pos:'KR',akun:'4-100',jml:25000000}],bantu:'PT. C'},
+  {id:6,tgl:'2025-01-21',bkt:'BK-006',ket:'Transport Perjalanan Dinas',rows:[{pos:'DB',akun:'6-013',jml:750000},{pos:'KR',akun:'1-110',jml:750000}],bantu:''},
+  {id:7,tgl:'2025-01-28',bkt:'BK-007',ket:'Gaji Karyawan Jan',rows:[{pos:'DB',akun:'6-011',jml:10000000},{pos:'KR',akun:'1-130',jml:10000000}],bantu:''},
+  {id:8,tgl:'2025-01-31',bkt:'BK-008',ket:'Pendapatan Bunga Bank BCA',rows:[{pos:'DB',akun:'1-120',jml:500000},{pos:'KR',akun:'7-100',jml:500000}],bantu:''},
+  {id:9,tgl:'2025-02-05',bkt:'BK-009',ket:'Penjualan Jasa ke PT. A',rows:[{pos:'DB',akun:'1-120',jml:18150000},{pos:'KR',akun:'4-100',jml:18150000}],bantu:'PT. A'},
+  {id:10,tgl:'2025-02-14',bkt:'BK-010',ket:'Biaya Promosi',rows:[{pos:'DB',akun:'6-018',jml:1000000},{pos:'KR',akun:'1-110',jml:1000000}],bantu:''},
+  {id:11,tgl:'2025-02-20',bkt:'BK-011',ket:'Penjualan Jasa ke PT. D',rows:[{pos:'DB',akun:'1-140',jml:32000000},{pos:'KR',akun:'4-100',jml:32000000}],bantu:'PT. D'},
+  {id:12,tgl:'2025-02-28',bkt:'BK-012',ket:'Gaji Karyawan Feb',rows:[{pos:'DB',akun:'6-011',jml:10000000},{pos:'KR',akun:'1-130',jml:10000000}],bantu:''},
+  {id:13,tgl:'2025-03-10',bkt:'BK-013',ket:'Penjualan Jasa ke PT. B',rows:[{pos:'DB',akun:'1-120',jml:21500000},{pos:'KR',akun:'4-100',jml:21500000}],bantu:'PT. B'},
+  {id:14,tgl:'2025-03-15',bkt:'BK-014',ket:'Listrik & Telpon Mar',rows:[{pos:'DB',akun:'6-014',jml:350000},{pos:'KR',akun:'1-110',jml:350000}],bantu:''},
+  {id:15,tgl:'2025-03-28',bkt:'BK-015',ket:'Gaji Karyawan Mar',rows:[{pos:'DB',akun:'6-011',jml:10000000},{pos:'KR',akun:'1-130',jml:10000000}],bantu:''},
+];
+let nxtId=16;
+
+let piutangs=[
+  {id:1,tgl:'2025-01-05',jt:'2025-02-05',pihak:'PT. A',ket:'INV-001',nilai:25500000,bayar:14250000},
+  {id:2,tgl:'2025-01-10',jt:'2025-02-10',pihak:'PT. B',ket:'INV-002',nilai:28450000,bayar:12500000},
+  {id:3,tgl:'2025-02-19',jt:'2025-03-19',pihak:'PT. C',ket:'INV-003',nilai:25000000,bayar:0},
+  {id:4,tgl:'2025-02-20',jt:'2025-03-20',pihak:'PT. D',ket:'INV-004',nilai:32000000,bayar:0},
+];
+let hutangs=[
+  {id:1,tgl:'2025-01-01',jt:'2025-03-01',pihak:'Relasi A',ket:'HU-001',nilai:99000000,bayar:45000000},
+  {id:2,tgl:'2025-02-01',jt:'2025-04-01',pihak:'Bank BNI',ket:'Pinjaman',nilai:150000000,bayar:0},
+];
+let nxtPU=5,nxtHU=3,rsObj=null,jmRows=[];
+
+function gA(k){return akuns.find(a=>a.kode===k);}
+function gN(k){const a=gA(k);return a?a.nama:k;}
+function saldo(k){
+  const a=gA(k);if(!a)return 0;
+  let s=a.sa;
+  jurnals.forEach(j=>j.rows.forEach(r=>{if(r.pos==='DB'&&r.akun===k)s+=r.jml;if(r.pos==='KR'&&r.akun===k)s-=r.jml;}));
+  return s;
+}
+function oM(id){document.getElementById('mw-'+id).classList.add('on');}
+function cM(id){document.getElementById('mw-'+id).classList.remove('on');}
+function shBanner(id,txt,type='ok'){
+  const el=document.getElementById(id);if(!el)return;
+  el.className='banner banner-'+type;
+  const sp=el.querySelector('span');if(sp)sp.textContent=txt;
+  setTimeout(()=>el.classList.add('banner-hide'),4000);
+}
+
+function go(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  const ttl={dashboard:'Dashboard',jurnal:'Jurnal Umum','buku-besar':'Buku Besar','neraca-saldo':'Neraca Saldo',laporan:'Laporan Keuangan',ph:'Piutang & Hutang',akun:'Daftar Akun',pengaturan:'Pengaturan',backup:'Backup & Restore'};
+  document.getElementById('ptitle').textContent=ttl[id]||id;
+  const tb=document.getElementById('top-btn'),eb=document.getElementById('exp-btn');
+  if(id==='jurnal'||id==='dashboard'){tb.style.display='';tb.innerHTML='<svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 2v10M2 7h10"/></svg>Transaksi';tb.onclick=openJM;eb.style.display=id==='jurnal'?'':'none';}
+  else if(id==='akun'){tb.style.display='';tb.innerHTML='+ Akun';tb.onclick=openAM;eb.style.display='none';}
+  else{tb.style.display='none';eb.style.display='none';}
+  if(id==='dashboard')rDash();
+  if(id==='jurnal'){bldJAF();rJurnal();}
+  if(id==='buku-besar')initBB();
+  if(id==='neraca-saldo')rNS();
+  if(id==='laporan')rLap();
+  if(id==='ph'){rPU();rHU();}
+  if(id==='akun')rAkun();
+  if(id==='backup')rBackup();
+}
+
+function rDash(){
+  const today=new Date().toISOString().split('T')[0];
+  const late=[...piutangs,...hutangs].filter(r=>r.bayar<r.nilai&&r.jt<=today);
+  const db=document.getElementById('dash-banner');
+  if(late.length&&CFG.notif){
+    db.className='banner banner-warn';
+    document.getElementById('dash-banner-txt').textContent=late.length+' tagihan jatuh tempo! Periksa halaman Piutang & Hutang.';
+    document.getElementById('dot-ph').style.display='';
+  } else {db.className='banner banner-warn banner-hide';document.getElementById('dot-ph').style.display='none';}
+
+  const pend=akuns.filter(a=>a.grup==='PEN').reduce((s,a)=>s+(-saldo(a.kode)),0)+akuns.filter(a=>a.grup==='LLN'&&a.pos==='KR').reduce((s,a)=>s+(-saldo(a.kode)),0);
+  const biaya=akuns.filter(a=>['HPP','USH'].includes(a.grup)).reduce((s,a)=>s+saldo(a.kode),0)+akuns.filter(a=>a.grup==='LLN'&&a.pos==='DB').reduce((s,a)=>s+saldo(a.kode),0);
+  const laba=pend-biaya;
+  const aset=akuns.filter(a=>a.grup.startsWith('AK')).reduce((s,a)=>s+saldo(a.kode),0);
+  const hutang=akuns.filter(a=>a.grup.startsWith('KW')).reduce((s,a)=>s+Math.abs(saldo(a.kode)),0);
+
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-card blue"><div class="stat-label">Total Aset</div><div class="stat-val">${IDRs(aset)}</div><div class="stat-sub">Semua kategori aset</div></div>
+    <div class="stat-card red"><div class="stat-label">Total Hutang</div><div class="stat-val neg">${IDRs(hutang)}</div><div class="stat-sub">Kewajiban lancar & jk. panjang</div></div>
+    <div class="stat-card green"><div class="stat-label">Pendapatan</div><div class="stat-val pos">${IDRs(pend)}</div><div class="stat-sub">Periode ini</div></div>
+    <div class="stat-card purple"><div class="stat-label">Laba Bersih</div><div class="stat-val ${laba>=0?'pos':'neg'}">${IDRs(laba)}</div><div class="stat-sub">${laba>=0?'Profit':'Rugi'} bersih</div></div>
+  `;
+
+  const ms=[1,2,3];
+  const inc=ms.map(m=>jurnals.filter(j=>+j.tgl.split('-')[1]===m).reduce((s,j)=>s+j.rows.filter(r=>r.pos==='KR'&&gA(r.akun)&&gA(r.akun).grup==='PEN').reduce((t,r)=>t+r.jml,0),0));
+  const exp=ms.map(m=>jurnals.filter(j=>+j.tgl.split('-')[1]===m).reduce((s,j)=>s+j.rows.filter(r=>r.pos==='DB'&&gA(r.akun)&&['USH','HPP'].includes(gA(r.akun).grup)).reduce((t,r)=>t+r.jml,0),0));
+  const mx=Math.max(...inc,...exp,1);
+  document.getElementById('dash-chart').innerHTML=`<div class="bars">${ms.map((m,i)=>`<div class="bar-grp"><div class="bar-val">${IDRs(inc[i])}</div><div class="bar-pair"><div class="bar bar-in" style="height:${Math.round(inc[i]/mx*68)+2}px"></div><div class="bar bar-ex" style="height:${Math.round(exp[i]/mx*68)+2}px"></div></div><div class="bar-lbl">${BLN[m]}</div></div>`).join('')}</div>`;
+
+  document.getElementById('d-tx').innerHTML=[...jurnals].sort((a,b)=>b.id-a.id).slice(0,5).map(j=>`<tr><td class="muted">${j.tgl}</td><td title="${j.ket}">${j.ket}</td><td class="nr" style="font-weight:500">${IDRs(j.rows.filter(r=>r.pos==='DB').reduce((s,r)=>s+r.jml,0))}</td></tr>`).join('');
+
+  const kasItems=akuns.filter(a=>['1-110','1-120','1-130'].includes(a.kode));
+  const kasColors={'1-110':['#FAEEDA','#854F0B'],'1-120':['#E6F1FB','#185FA5'],'1-130':['#EAF3DE','#3B6D11']};
+  document.getElementById('d-kas').innerHTML=kasItems.map(a=>{
+    const c=kasColors[a.kode]||['#F1EFE8','#5F5E5A'];
+    return`<div class="kas-item"><div class="kas-icon" style="background:${c[0]};color:${c[1]}"><svg viewBox="0 0 14 14"><rect x="1" y="3" width="12" height="9" rx="1"/><path d="M1 6h12"/></svg></div><div><div class="kas-name">${a.nama}</div><div class="kas-sub">${a.kode}</div></div><div class="kas-val">${IDR(saldo(a.kode))}</div></div>`;
+  }).join('');
+
+  const jtRows=[...piutangs.filter(p=>p.bayar<p.nilai).map(p=>({pihak:p.pihak,tipe:'Piutang',sisa:p.nilai-p.bayar,jt:p.jt})),...hutangs.filter(h=>h.bayar<h.nilai).map(h=>({pihak:h.pihak,tipe:'Hutang',sisa:h.nilai-h.bayar,jt:h.jt}))].sort((a,b)=>a.jt.localeCompare(b.jt)).slice(0,6);
+  document.getElementById('d-jt').innerHTML=jtRows.map(r=>{const late=r.jt<=today;return`<tr><td style="font-weight:500">${r.pihak}</td><td><span class="bx ${r.tipe==='Piutang'?'bx-b':'bx-y'}">${r.tipe}</span></td><td class="nr">${IDRs(r.sisa)}</td><td style="font-size:9px;${late?'color:#A32D2D;font-weight:500':'color:var(--color-text-tertiary)'}">${r.jt}</td></tr>`;}).join('');
+}
+
+function bldJAF(){
+  const s=document.getElementById('jak');const v=s.value;
+  s.innerHTML='<option value="">Semua akun</option>'+akuns.map(a=>`<option value="${a.kode}">${a.kode} - ${a.nama}</option>`).join('');
+  s.value=v;
+}
+function fJ(){
+  const q=(document.getElementById('js')||{value:''}).value.toLowerCase();
+  const bl=(document.getElementById('jb')||{value:''}).value;
+  const ak=(document.getElementById('jak')||{value:''}).value;
+  return jurnals.filter(j=>{
+    if(q&&!j.ket.toLowerCase().includes(q)&&!(j.bantu||'').toLowerCase().includes(q))return false;
+    if(bl&&j.tgl.split('-')[1]!==bl)return false;
+    if(ak&&!j.rows.some(r=>r.akun===ak))return false;
+    return true;
+  });
+}
+function rJurnal(){
+  const data=[...fJ()].sort((a,b)=>b.id-a.id);
+  const tot=data.reduce((s,j)=>s+j.rows.filter(r=>r.pos==='DB').reduce((t,r)=>t+r.jml,0),0);
+  document.getElementById('jtbody').innerHTML=data.length?data.map(j=>{
+    const db=j.rows.filter(r=>r.pos==='DB'),kr=j.rows.filter(r=>r.pos==='KR');
+    const jml=db.reduce((s,r)=>s+r.jml,0);
+    return`<tr><td class="muted">${j.tgl}</td><td><span class="bx bx-n">${j.bkt}</span></td><td title="${j.ket}">${j.ket}${j.bantu?` <span class="muted">· ${j.bantu}</span>`:''}</td><td title="${db.map(r=>gN(r.akun)).join(', ')}" style="overflow:hidden;text-overflow:ellipsis">${db.length===1?db[0].akun+' '+gN(db[0].akun):db.length+' akun debet'}</td><td title="${kr.map(r=>gN(r.akun)).join(', ')}">${kr.length===1?kr[0].akun+' '+gN(kr[0].akun):kr.length+' akun kredit'}</td><td class="nr" style="font-weight:500">${IDR(jml)}</td><td><button class="btn btn-danger btn-sm" onclick="delJ(${j.id})" style="padding:2px 5px">×</button></td></tr>`;
+  }).join(''):`<tr><td colspan="7" class="empty">Tidak ada transaksi</td></tr>`;
+  document.getElementById('jtot').textContent=`${data.length} transaksi · Total Debet: ${IDR(tot)}`;
+}
+function delJ(id){
+  if(CFG.konfirm&&!confirm('Hapus transaksi ini?'))return;
+  jurnals=jurnals.filter(j=>j.id!==id);rJurnal();rDash();
+}
+
+function initBB(){
+  const s=document.getElementById('bb-sel');
+  s.innerHTML=akuns.map(a=>`<option value="${a.kode}">${a.kode} - ${a.nama}</option>`).join('');
+  rBB();
+}
+function rBB(){
+  const k=document.getElementById('bb-sel').value;const ak=gA(k);if(!ak)return;
+  document.getElementById('bb-ttl').textContent='Buku Besar: '+ak.nama;
+  const txs=[];
+  jurnals.forEach(j=>j.rows.forEach(r=>{if(r.akun===k)txs.push({tgl:j.tgl,ket:j.ket,bkt:j.bkt,pos:r.pos,jml:r.jml});}));
+  txs.sort((a,b)=>a.tgl.localeCompare(b.tgl));
+  let s=ak.sa;
+  let rows=`<tr><td colspan="3" class="muted" style="font-style:italic">Saldo Awal</td><td></td><td></td><td class="nr" style="font-weight:500">${IDR(s)}</td></tr>`;
+  txs.forEach(t=>{t.pos==='DB'?s+=t.jml:s-=t.jml;rows+=`<tr><td class="muted">${t.tgl}</td><td>${t.ket}</td><td><span class="bx bx-n">${t.bkt}</span></td><td class="nr pos">${t.pos==='DB'?IDR(t.jml):''}</td><td class="nr neg">${t.pos==='KR'?IDR(t.jml):''}</td><td class="nr" style="font-weight:500">${IDR(s)}</td></tr>`;});
+  const tD=txs.filter(t=>t.pos==='DB').reduce((x,t)=>x+t.jml,0);
+  const tK=txs.filter(t=>t.pos==='KR').reduce((x,t)=>x+t.jml,0);
+  rows+=`<tr class="gr"><td colspan="3">Saldo Akhir</td><td class="nr">${IDR(tD)}</td><td class="nr">${IDR(tK)}</td><td class="nr">${IDR(s)}</td></tr>`;
+  document.getElementById('bbbody').innerHTML=rows;
+}
+
+function rNS(){
+  let rows='',tD=0,tK=0;
+  akuns.forEach(a=>{
+    const s=saldo(a.kode);let db=0,kr=0;
+    if(a.pos==='DB'){s>=0?db=s:kr=-s;}else{s<=0?kr=-s:db=s;}
+    if(CFG.nol&&!db&&!kr)return;
+    tD+=db;tK+=kr;
+    rows+=`<tr><td style="font-family:var(--font-mono);font-size:10px">${a.kode}</td><td>${a.nama}</td><td class="nr pos">${db?IDR(db):'-'}</td><td class="nr neg">${kr?IDR(kr):'-'}</td></tr>`;
+  });
+  rows+=`<tr class="gr"><td colspan="2">Jumlah</td><td class="nr">${IDR(tD)}</td><td class="nr">${IDR(tK)}</td></tr>`;
+  document.getElementById('nsbody').innerHTML=rows;
+}
+
+function cL(){
+  const pend=akuns.filter(a=>a.grup==='PEN').reduce((s,a)=>s+(-saldo(a.kode)),0);
+  const pL=akuns.filter(a=>a.grup==='LLN'&&a.pos==='KR').reduce((s,a)=>s+(-saldo(a.kode)),0);
+  const hpp=saldo('5-100');
+  const bU=akuns.filter(a=>a.grup==='USH').reduce((s,a)=>s+saldo(a.kode),0);
+  const bL=saldo('7-200');
+  const lK=pend-hpp,lU=lK-bU;
+  return{pend,pL,hpp,bU,bL,lK,lU,laba:lU+pL-bL};
+}
+function rLap(){
+  const L=cL();
+  document.getElementById('lrbody').innerHTML=`
+    <tr class="gr"><td colspan="2">Pendapatan</td></tr>
+    <tr><td class="i1">Penjualan Jasa</td><td class="nr">${IDR(L.pend)}</td></tr>
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Jumlah Pendapatan</td><td class="nr pos" style="font-weight:500">${IDR(L.pend)}</td></tr>
+    <tr class="gr"><td colspan="2">Harga Pokok Penjualan</td></tr>
+    <tr><td class="i1">HPP Jasa</td><td class="nr">(${IDR(L.hpp)})</td></tr>
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Laba Kotor</td><td class="nr ${L.lK>=0?'pos':'neg'}" style="font-weight:500">${IDR(L.lK)}</td></tr>
+    <tr class="gr"><td colspan="2">Biaya Usaha</td></tr>
+    ${akuns.filter(a=>a.grup==='USH').map(a=>saldo(a.kode)?`<tr><td class="i1">${a.nama}</td><td class="nr">(${IDR(saldo(a.kode))})</td></tr>`:'').join('')}
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Laba Usaha</td><td class="nr ${L.lU>=0?'pos':'neg'}" style="font-weight:500">${IDR(L.lU)}</td></tr>
+    <tr class="gr"><td colspan="2">Pendapatan / Biaya Lain-lain</td></tr>
+    <tr><td class="i1">Pendapatan Lain-lain</td><td class="nr">${IDR(L.pL)}</td></tr>
+    <tr><td class="i1">Biaya Lain-lain</td><td class="nr">(${IDR(L.bL)})</td></tr>
+    <tr style="border-top:2px solid var(--color-border-secondary)"><td style="font-weight:500;font-size:13px">Laba Bersih</td><td class="nr ${L.laba>=0?'pos':'neg'}" style="font-weight:500;font-size:13px">${IDR(L.laba)}</td></tr>
+  `;
+  const aL=akuns.filter(a=>a.grup==='AK1').reduce((s,a)=>s+saldo(a.kode),0);
+  const aT=akuns.filter(a=>a.grup==='AK2').reduce((s,a)=>s+saldo(a.kode),0);
+  const aLn=akuns.filter(a=>a.grup==='AK3').reduce((s,a)=>s+saldo(a.kode),0);
+  const kw1=akuns.filter(a=>a.grup==='KW1').reduce((s,a)=>s+(-saldo(a.kode)),0);
+  const kw2=akuns.filter(a=>a.grup==='KW2').reduce((s,a)=>s+(-saldo(a.kode)),0);
+  const ek=akuns.filter(a=>a.grup==='EKU').reduce((s,a)=>s+(-saldo(a.kode)),0)+L.laba;
+  document.getElementById('nerbody').innerHTML=`
+    <tr class="gr"><td colspan="2">ASET</td></tr>
+    <tr class="gr"><td class="i1" colspan="2">Aset Lancar</td></tr>
+    ${akuns.filter(a=>a.grup==='AK1').map(a=>`<tr><td class="i2">${a.nama}</td><td class="nr">${IDR(saldo(a.kode))}</td></tr>`).join('')}
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Jumlah Aset Lancar</td><td class="nr" style="font-weight:500">${IDR(aL)}</td></tr>
+    <tr class="gr"><td class="i1" colspan="2">Aset Tetap</td></tr>
+    ${akuns.filter(a=>a.grup==='AK2').map(a=>`<tr><td class="i2">${a.nama}</td><td class="nr">${IDR(saldo(a.kode))}</td></tr>`).join('')}
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Jumlah Aset Tetap</td><td class="nr" style="font-weight:500">${IDR(aT)}</td></tr>
+    <tr style="border-top:2px solid var(--color-border-secondary)"><td style="font-weight:500">TOTAL ASET</td><td class="nr" style="font-weight:500">${IDR(aL+aT+aLn)}</td></tr>
+    <tr class="gr"><td colspan="2">KEWAJIBAN &amp; EKUITAS</td></tr>
+    ${akuns.filter(a=>a.grup==='KW1').map(a=>`<tr><td class="i2">${a.nama}</td><td class="nr">${IDR(-saldo(a.kode))}</td></tr>`).join('')}
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Total Kewajiban Lancar</td><td class="nr" style="font-weight:500">${IDR(kw1)}</td></tr>
+    ${akuns.filter(a=>a.grup==='EKU').map(a=>`<tr><td class="i2">${a.nama}</td><td class="nr">${IDR(-saldo(a.kode))}</td></tr>`).join('')}
+    <tr><td class="i2">Laba Bersih Periode Ini</td><td class="nr ${L.laba>=0?'pos':'neg'}">${IDR(L.laba)}</td></tr>
+    <tr style="background:var(--color-background-secondary)"><td class="i1" style="font-weight:500">Total Ekuitas</td><td class="nr" style="font-weight:500">${IDR(ek)}</td></tr>
+    <tr style="border-top:2px solid var(--color-border-secondary)"><td style="font-weight:500">TOTAL KEWAJIBAN &amp; EKUITAS</td><td class="nr" style="font-weight:500">${IDR(kw1+kw2+ek)}</td></tr>
+  `;
+}
+
+function phSt(r,today){
+  const sisa=r.nilai-r.bayar;
+  if(sisa<=0)return'<span class="bx bx-g">Lunas</span>';
+  if(r.jt<today)return'<span class="bx bx-r">Jatuh Tempo</span>';
+  if((new Date(r.jt)-new Date(today))/864e5<=7)return'<span class="bx bx-y">Mendekati</span>';
+  return'<span class="bx bx-b">Aktif</span>';
+}
+function rPU(){
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('putable').innerHTML=piutangs.map(p=>{
+    const sisa=p.nilai-p.bayar;const lunas=sisa<=0;
+    const pct=Math.min(100,Math.round(p.bayar/p.nilai*100));
+    return`<tr><td class="muted">${p.tgl}</td><td style="font-weight:500">${p.pihak}</td><td>${p.ket}</td><td class="nr">${IDR(p.nilai)}<div class="prog-wrap"><div class="prog-bar" style="width:${pct}%"></div></div></td><td class="nr pos">${IDR(p.bayar)}</td><td class="nr ${sisa>0?'neg':''}">${IDR(sisa)}</td><td>${phSt(p,today)}</td><td>${!lunas?`<button class="btn btn-primary btn-sm" onclick="openBy('piutang',${p.id})" style="padding:2px 7px">Bayar</button>`:''}</td></tr>`;
+  }).join('')||`<tr><td colspan="8" class="empty">Belum ada piutang</td></tr>`;
+}
+function rHU(){
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('hutable').innerHTML=hutangs.map(h=>{
+    const sisa=h.nilai-h.bayar;const lunas=sisa<=0;
+    const pct=Math.min(100,Math.round(h.bayar/h.nilai*100));
+    return`<tr><td class="muted">${h.tgl}</td><td style="font-weight:500">${h.pihak}</td><td>${h.ket}</td><td class="nr">${IDR(h.nilai)}<div class="prog-wrap"><div class="prog-bar red" style="width:${pct}%"></div></div></td><td class="nr pos">${IDR(h.bayar)}</td><td class="nr ${sisa>0?'neg':''}">${IDR(sisa)}</td><td>${phSt(h,today)}</td><td>${!lunas?`<button class="btn btn-sm" onclick="openBy('hutang',${h.id})" style="padding:2px 7px">Bayar</button>`:''}</td></tr>`;
+  }).join('')||`<tr><td colspan="8" class="empty">Belum ada hutang</td></tr>`;
+}
+
+function rAkun(){
+  const q=(document.getElementById('aks').value||'').toLowerCase();
+  const gf=document.getElementById('akgf').value;
+  document.getElementById('akbody').innerHTML=akuns.filter(a=>{
+    if(q&&!a.nama.toLowerCase().includes(q)&&!a.kode.includes(q))return false;
+    if(gf&&a.grup!==gf)return false;return true;
+  }).map(a=>`<tr><td style="font-family:var(--font-mono);font-size:10px">${a.kode}</td><td>${a.nama}</td><td><span class="bx ${a.pos==='DB'?'bx-r':'bx-g'}">${a.pos}</span></td><td><span class="bx bx-n">${GN[a.grup]||a.grup}</span></td><td class="nr muted">${a.sa?IDR(a.sa):'-'}</td><td class="nr" style="font-weight:500">${IDR(saldo(a.kode))}</td></tr>`).join('');
+}
+
+function rBackup(){
+  document.getElementById('bk-j').textContent=jurnals.length;
+  document.getElementById('bk-a').textContent=akuns.length;
+  document.getElementById('bk-ph').textContent=piutangs.filter(p=>p.bayar<p.nilai).length+' / '+hutangs.filter(h=>h.bayar<h.nilai).length;
+}
+
+function openJM(){
+  document.getElementById('jm-tgl').value=new Date().toISOString().split('T')[0];
+  document.getElementById('jm-bkt').value=CFG.autonm?'BK-'+String(nxtId).padStart(3,'0'):'';
+  document.getElementById('jm-ket').value='';document.getElementById('jm-jml').value='';document.getElementById('jm-bantu').value='';
+  document.getElementById('jm-mode').value='s';document.getElementById('jm-simple').style.display='';document.getElementById('jm-multi').style.display='none';
+  document.getElementById('jm-al').className='banner banner-err banner-hide';
+  const opts=akuns.map(a=>`<option value="${a.kode}">${a.kode} - ${a.nama}</option>`).join('');
+  document.getElementById('jm-db').innerHTML=opts;document.getElementById('jm-kr').innerHTML=opts;document.getElementById('jm-kr').value='1-110';
+  jmRows=[{pos:'DB',akun:akuns[0].kode,jml:0},{pos:'KR',akun:'1-110',jml:0}];
+  oM('j');
+}
+function setJMMode(){
+  const m=document.getElementById('jm-mode').value;
+  document.getElementById('jm-simple').style.display=m==='s'?'':'none';
+  document.getElementById('jm-multi').style.display=m==='m'?'':'none';
+  if(m==='m')rJMRows();
+}
+function addJMRow(pos){jmRows.push({pos,akun:akuns[0].kode,jml:0});rJMRows();}
+function delJMRow(i){jmRows.splice(i,1);rJMRows();}
+function updJM(i,f,v){jmRows[i][f]=f==='jml'?parseFloat(v)||0:v;updJMBal();}
+function rJMRows(){
+  const opts=akuns.map(a=>`<option value="${a.kode}">${a.kode} - ${a.nama}</option>`).join('');
+  document.getElementById('jm-rows').innerHTML=jmRows.map((r,i)=>`
+    <div class="jrow-line">
+      <span class="pos-badge bx ${r.pos==='DB'?'bx-r':'bx-g'}">${r.pos}</span>
+      <select style="flex:2" onchange="updJM(${i},'akun',this.value)">${opts.replace(`value="${r.akun}"`,`value="${r.akun}" selected`)}</select>
+      <input type="number" style="flex:1;min-width:80px" value="${r.jml||''}" placeholder="0" min="0" onchange="updJM(${i},'jml',this.value)">
+      <button class="btn btn-danger btn-sm" onclick="delJMRow(${i})" style="padding:2px 6px">×</button>
+    </div>`).join('');
+  updJMBal();
+}
+function updJMBal(){
+  const tD=jmRows.filter(r=>r.pos==='DB').reduce((s,r)=>s+r.jml,0);
+  const tK=jmRows.filter(r=>r.pos==='KR').reduce((s,r)=>s+r.jml,0);
+  const ok=Math.abs(tD-tK)<1;
+  document.getElementById('jm-bal').innerHTML=`Debet: <b>${IDR(tD)}</b> &nbsp;|&nbsp; Kredit: <b>${IDR(tK)}</b> &nbsp;→&nbsp; <span style="color:${ok?'#0F6E56':'#A32D2D'};font-weight:500">${ok?'Seimbang':'Selisih: '+IDR(Math.abs(tD-tK))}</span>`;
+}
+function saveJ(){
+  const tgl=document.getElementById('jm-tgl').value,bkt=document.getElementById('jm-bkt').value||'BK-'+nxtId,ket=document.getElementById('jm-ket').value.trim();
+  const m=document.getElementById('jm-mode').value;
+  const al=document.getElementById('jm-al');const axt=document.getElementById('jm-al-txt');
+  const err=t=>{axt.textContent=t;al.className='banner banner-err';};
+  if(!ket){err('Isi keterangan.');return;}
+  let rows=[];
+  if(m==='s'){
+    const db=document.getElementById('jm-db').value,kr=document.getElementById('jm-kr').value,jml=parseFloat(document.getElementById('jm-jml').value)||0;
+    if(!jml){err('Isi jumlah.');return;}if(db===kr){err('Akun debet & kredit tidak boleh sama.');return;}
+    rows=[{pos:'DB',akun:db,jml},{pos:'KR',akun:kr,jml}];
+  } else {
+    const tD=jmRows.filter(r=>r.pos==='DB').reduce((s,r)=>s+r.jml,0),tK=jmRows.filter(r=>r.pos==='KR').reduce((s,r)=>s+r.jml,0);
+    if(Math.abs(tD-tK)>=1){err('Debet & Kredit harus seimbang.');return;}
+    if(!tD){err('Tambahkan minimal satu baris.');return;}
+    rows=jmRows.filter(r=>r.jml>0);
+  }
+  const bantu=document.getElementById('jm-bantu').value.trim();
+  jurnals.push({id:nxtId++,tgl,bkt,ket,rows,bantu});
+  cM('j');shBanner('j-banner','Transaksi berhasil disimpan.');
+  document.getElementById('j-banner-txt').textContent='Transaksi berhasil disimpan.';
+  rJurnal();rDash();
+}
+
+function openAM(){['am-kd','am-nm'].forEach(i=>document.getElementById(i).value='');document.getElementById('am-sa').value='0';oM('a');}
+function saveA(){
+  const kode=document.getElementById('am-kd').value.trim(),nama=document.getElementById('am-nm').value.trim();
+  const pos=document.getElementById('am-pos').value,grup=document.getElementById('am-gr').value;
+  const sa=parseFloat(document.getElementById('am-sa').value)||0;
+  if(!kode||!nama){alert('Kode dan nama akun wajib diisi.');return;}
+  if(akuns.find(a=>a.kode===kode)){alert('Kode akun sudah ada.');return;}
+  akuns.push({kode,nama,pos,grup,sa});akuns.sort((a,b)=>a.kode.localeCompare(b.kode));
+  cM('a');rAkun();
+}
+
+function openPHM(type){
+  document.getElementById('phm-tp').value=type;
+  document.getElementById('phm-ttl').textContent=type==='piutang'?'Tagihan Baru':'Hutang Baru';
+  document.getElementById('phm-plbl').textContent=type==='piutang'?'Pelanggan':'Kreditur / Bank';
+  document.getElementById('phm-tgl').value=new Date().toISOString().split('T')[0];
+  ['phm-jt','phm-pihak','phm-ket'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('phm-nilai').value='';document.getElementById('phm-bayar').value='0';
+  oM('ph');
+}
+function savePH(){
+  const type=document.getElementById('phm-tp').value,tgl=document.getElementById('phm-tgl').value,jt=document.getElementById('phm-jt').value;
+  const pihak=document.getElementById('phm-pihak').value.trim(),ket=document.getElementById('phm-ket').value.trim();
+  const nilai=parseFloat(document.getElementById('phm-nilai').value)||0,bayar=parseFloat(document.getElementById('phm-bayar').value)||0;
+  if(!pihak||!nilai){alert('Isi nama dan nilai.');return;}
+  if(type==='piutang')piutangs.push({id:nxtPU++,tgl,jt,pihak,ket,nilai,bayar});
+  else hutangs.push({id:nxtHU++,tgl,jt,pihak,ket,nilai,bayar});
+  cM('ph');
+  if(type==='piutang'){document.getElementById('pu-btxt').textContent='Tagihan disimpan.';shBanner('pu-banner','Tagihan disimpan.');}
+  else{document.getElementById('hu-btxt').textContent='Hutang disimpan.';shBanner('hu-banner','Hutang disimpan.');}
+  rPU();rHU();rDash();
+}
+
+function openBy(type,id){
+  const list=type==='piutang'?piutangs:hutangs;
+  const rec=list.find(r=>r.id===id);if(!rec)return;
+  document.getElementById('bym-id').value=id;document.getElementById('bym-tp').value=type;
+  document.getElementById('bym-ttl').textContent=type==='piutang'?'Terima Pembayaran':'Catat Pelunasan Hutang';
+  document.getElementById('bym-info').textContent=`${rec.pihak} · ${rec.ket} · Sisa: ${IDR(rec.nilai-rec.bayar)}`;
+  document.getElementById('bym-jml').value='';oM('by');
+}
+function saveBy(){
+  const type=document.getElementById('bym-tp').value,id=+document.getElementById('bym-id').value;
+  const jml=parseFloat(document.getElementById('bym-jml').value)||0;
+  if(!jml){alert('Masukkan jumlah.');return;}
+  const list=type==='piutang'?piutangs:hutangs;
+  const rec=list.find(r=>r.id===id);if(!rec)return;
+  rec.bayar=Math.min(rec.nilai,rec.bayar+jml);cM('by');
+  if(type==='piutang'){document.getElementById('pu-btxt').textContent='Pembayaran dicatat.';shBanner('pu-banner','Pembayaran dicatat.');}
+  else{document.getElementById('hu-btxt').textContent='Pembayaran dicatat.';shBanner('hu-banner','Pembayaran dicatat.');}
+  rPU();rHU();rDash();
+}
+
+function swLap(id,el){document.querySelectorAll('#p-laporan .tabt').forEach(t=>t.classList.remove('on'));el.classList.add('on');document.getElementById('lap-lr').style.display=id==='lr'?'':'none';document.getElementById('lap-ner').style.display=id==='ner'?'':'none';}
+function swPH(id,el){document.querySelectorAll('#p-ph .tabt').forEach(t=>t.classList.remove('on'));el.classList.add('on');document.getElementById('ph-pu').style.display=id==='pu'?'':'none';document.getElementById('ph-hu').style.display=id==='hu'?'':'none';}
+
+function simpanSet(){
+  CFG.nama=document.getElementById('set-nama').value;CFG.tahun=document.getElementById('set-tahun').value;
+  CFG.notif=document.getElementById('tog-notif').classList.contains('on');
+  CFG.autonm=document.getElementById('tog-autonm').classList.contains('on');
+  CFG.konfirm=document.getElementById('tog-konfirm').classList.contains('on');
+  CFG.nol=document.getElementById('tog-nol').classList.contains('on');
+  document.getElementById('co-name').textContent=CFG.nama;document.getElementById('co-sub').textContent=CFG.nama.toUpperCase()+' · '+CFG.tahun;
+  alert('Pengaturan disimpan.');
+}
+
+function doBackup(){
+  const blob=new Blob([JSON.stringify({meta:{exported:new Date().toISOString(),v:'4'},akuns,jurnals,piutangs,hutangs,CFG},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+function praRestore(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{try{rsObj=JSON.parse(e.target.result);const pr=document.getElementById('rs-prev');pr.style.display='block';pr.innerHTML=`<b>${f.name}</b><br>Jurnal: ${(rsObj.jurnals||[]).length} | Akun: ${(rsObj.akuns||[]).length} | Piutang: ${(rsObj.piutangs||[]).length} | Hutang: ${(rsObj.hutangs||[]).length}`;document.getElementById('rs-btn').style.display='';document.getElementById('rs-btxt').textContent='File valid. Klik Restore untuk melanjutkan.';document.getElementById('rs-banner').className='banner banner-ok';}catch(e){rsObj=null;document.getElementById('rs-btxt').textContent='File tidak valid.';document.getElementById('rs-banner').className='banner banner-err';document.getElementById('rs-btn').style.display='none';}};
+  r.readAsText(f);
+}
+function doRestore(){
+  if(!rsObj||!confirm('Data akan ditimpa. Lanjutkan?'))return;
+  if(rsObj.akuns)akuns=rsObj.akuns;if(rsObj.jurnals)jurnals=rsObj.jurnals;
+  if(rsObj.piutangs)piutangs=rsObj.piutangs;if(rsObj.hutangs)hutangs=rsObj.hutangs;
+  nxtId=Math.max(...jurnals.map(j=>j.id),0)+1;
+  document.getElementById('rs-btxt').textContent='Restore berhasil!';document.getElementById('rs-banner').className='banner banner-ok';
+  rBackup();rDash();
+}
+function csvDl(name,content){const b=new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function eksporJurnalCSV(){let c='Tanggal,Bukti,Keterangan,Posisi,Akun,Nama Akun,Jumlah\n';[...jurnals].sort((a,b)=>a.tgl.localeCompare(b.tgl)).forEach(j=>j.rows.forEach(r=>c+=`${j.tgl},${j.bkt},"${j.ket}",${r.pos},${r.akun},"${gN(r.akun)}",${r.jml}\n`));csvDl('jurnal-'+new Date().toISOString().slice(0,10)+'.csv',c);}
+function eksporNS(){let c='Kode,Nama,Debet,Kredit\n';akuns.forEach(a=>{const s=saldo(a.kode);let d=0,k=0;a.pos==='DB'?s>=0?d=s:k=-s:s<=0?k=-s:d=s;if(d||k)c+=`${a.kode},"${a.nama}",${d||0},${k||0}\n`;});csvDl('neraca-saldo.csv',c);}
+function eksporBB(){const k=document.getElementById('bb-sel')?.value||akuns[0].kode;const ak=gA(k);if(!ak)return;let c=`Buku Besar: ${ak.nama}\nTanggal,Ket,Ref,Debet,Kredit,Saldo\n`;let s=ak.sa;const txs=[];jurnals.forEach(j=>j.rows.forEach(r=>{if(r.akun===k)txs.push({tgl:j.tgl,ket:j.ket,bkt:j.bkt,pos:r.pos,jml:r.jml});}));txs.sort((a,b)=>a.tgl.localeCompare(b.tgl)).forEach(t=>{t.pos==='DB'?s+=t.jml:s-=t.jml;c+=`${t.tgl},"${t.ket}",${t.bkt},${t.pos==='DB'?t.jml:0},${t.pos==='KR'?t.jml:0},${s}\n`;});csvDl('bb-'+k.replace(/[^a-z0-9]/gi,'-')+'.csv',c);}
+function cetakTabel(id,title){const t=document.getElementById(id);if(!t)return;const w=window.open('','_blank','width=820,height=640');w.document.write(`<html><head><title>${title}</title><style>body{font-family:Arial,sans-serif;font-size:12px;padding:20px}h2{font-size:15px;margin-bottom:4px}p.s{font-size:10px;color:#888;margin-bottom:12px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:5px 9px;text-align:left}th{background:#f5f5f5;font-size:10px}.nr{text-align:right}.pos{color:#0F6E56}.neg{color:#A32D2D}</style></head><body><h2>${title}</h2><p class="s">${CFG.nama} · ${CFG.tahun} · Dicetak: ${new Date().toLocaleString('id-ID')}</p>${t.outerHTML}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
+function cetakLaporan(){rLap();rNS();const lr=document.getElementById('lrtbl'),ner=document.getElementById('nertbl'),ns=document.getElementById('nstbl');const w=window.open('','_blank','width=820,height=700');w.document.write(`<html><head><title>Laporan – ${CFG.nama}</title><style>body{font-family:Arial,sans-serif;font-size:12px;padding:20px}h2{font-size:16px;margin:0 0 4px}h3{font-size:13px;margin:18px 0 8px;border-bottom:1px solid #ccc;padding-bottom:4px}p{font-size:10px;color:#888;margin:0 0 14px}table{width:100%;border-collapse:collapse;margin-bottom:4px}th,td{border:1px solid #ddd;padding:5px 8px}th{background:#f5f5f5;font-size:9px}.nr{text-align:right}.pos{color:#0F6E56}.neg{color:#A32D2D}</style></head><body><h2>Laporan Keuangan – ${CFG.nama}</h2><p>Tahun Buku ${CFG.tahun} · Dicetak: ${new Date().toLocaleString('id-ID')}</p><h3>Laporan Laba Rugi</h3>${lr.outerHTML}<h3>Neraca</h3>${ner.outerHTML}<h3>Neraca Saldo</h3>${ns.outerHTML}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
+
+rDash();
+</script>
